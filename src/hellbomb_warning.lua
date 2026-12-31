@@ -17,10 +17,17 @@ return function(chef, log)
         local ok, value = pcall(chef.unit_alive, u)
         return ok and value == true
     end
+    local VERIFIED_BUILDS = {
+        ['stingray:46805437a3d445f9df7662b60086ac8ae3c65b5c95da6'] = true,   -- 26251122 (7.2.2)
+        ['stingray:4744791554db30f4e24af73aa9b286d220c27960fd8f9'] = true,   -- 26926980 (8.0.0)
+        ['stingray:47662f7acf2b6c3044685eb83788ae52382ad92c699f9'] = true,   -- 27243501 (8.0.1)
+    }
     local build = call('Application.build_identifier', 'hellbomb_countdown.build')
-    H.enabled = type(build) == 'string' and string.gsub(build, '%s+', '') ==
-        'stingray:46805437a3d445f9df7662b60086ac8ae3c65b5c95da6'
-    if not H.enabled then log('hellbomb countdown: no verified animation graph for this build - ordinary markers only') end
+    local build_id = type(build) == 'string' and string.gsub(build, '%s+', '') or nil
+    H.enabled = build_id ~= nil and VERIFIED_BUILDS[build_id] == true
+    if not H.enabled then
+        log('hellbomb countdown: no verified animation graph for this build (' .. tostring(build) .. ') - ordinary markers only')
+    end
 
     function H.reset() states = setmetatable({}, {__mode = 'k'}) end
     function H.forget(u) if u ~= nil then states[u] = nil end end

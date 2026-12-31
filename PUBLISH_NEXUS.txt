@@ -1,8 +1,8 @@
 [size=6][b]Extended Pickup Icons Range[/b][/size]
 See samples, supplies, mission items and vehicles from farther away, using the game's icons.
 
-[b]2.6.1:[/b] improved resupply-crate icon rendering and fading, reduced repeated rendering/unit-query work, prioritized important markers and corrected support logging. Existing 2.6.0 settings are preserved.
-[b]Updating from a version older than 2.6.0? Please configure your marker preferences again in F9. Settings already saved in 2.6.0 are preserved.[/b]
+[b]2.7.0:[/b] updated for HELLDIVERS 2 Update 8.0 / Hotfix 8.0.1 (Steam builds 26926980 and 27243501), restoring network local-player death tracking and the fixed mission Hellbomb countdown, adding dynamic schema validation so minor game hotfixes no longer disable death tracking, and fixing compatibility when running alongside MDL3 + Chef Hand-off. Existing 2.6.x settings are preserved.
+[b]Updating from a version older than 2.6.0? Please configure your marker preferences again in F9. Settings saved in 2.6.0 or newer are preserved.[/b]
 
 [size=5][b]What gets a marker[/b][/size]
 [list]
@@ -54,7 +54,7 @@ Master switches preserve individual type choices. [b]Changing “Set all ... dis
 [*]Give [b]Chef Shared Loader the highest priority[/b]. In Arsenal's default “Last mod highest priority” mode, put Chef at the bottom.
 [*]Purge and Deploy, start the game and configure the mod in F9.
 [/list]
-This mod is made for Chef Shared Loader. Other loaders must provide compatible Chef addon support; standalone compatibility is not guaranteed. Older interfaces may display flat settings or only the previous category controls.
+This mod is made for Chef Shared Loader on the live Steam build (Lua 5.1). It declares Chef as a requirement so Boot Mod Loader and MDL3 + Chef Hand-off can hand it over cleanly; standalone non-Chef loaders and HellForge / Bingus backports are not supported. Anti-cheat policies can change with game updates, so use Lua script mods at your own risk. Older interfaces may display flat settings or only the previous category controls.
 
 [size=5][b]Limits and behavior[/b][/size]
 [list]
@@ -63,7 +63,7 @@ This mod is made for Chef Shared Loader. Other loaders must provide compatible C
 [*][b]Items and vehicles:[/b] carried/delivered and destroyed/in-use detection uses guarded positions and visible parts, and can be imperfect. Moving vehicles near a helldiver are treated as in use; parked vehicles can show again. Nearby wrecks or missing/detached weapons can suppress a vehicle marker.
 [*][b]Despawn cleanup:[/b] deletion and confirmed vanished geometry are handled. There is no universal underground-height cutoff; a still-visible sinking object can remain indistinguishable from a valid target.
 [*][b]Valves/cranks[/b] stay marked after use. Drop-off points keep their marker because some missions let you retrieve items again.
-[*][b]Death:[/b] on supported builds, your health reaching zero confirms death. The mod freezes the previously linked personal sample container's position then, or a fresh last-known position if unavailable. It does not follow the corpse/container afterward. Missing or ambiguous data is not death. Unknown builds retain the earlier camera-based method. Only the last death is marked.
+[*][b]Death:[/b] on verified builds and future hotfixes whose network schema matches dynamically, your health reaching zero confirms death. The mod freezes the previously linked personal sample container's position then, or a fresh last-known position if unavailable. It does not follow the corpse/container afterward. Missing or ambiguous data is not death. If a major game update changes the schema, the mod safely falls back to the earlier camera-based method. Only the last death is marked.
 [*]No separate map-open distance. Equipment, weapons, medals and Super Credits are outside the marker list.
 [/list]
 Basic startup, state-change and error information is in ExtendedPickupIcons.log in Chef's log folder. Launches follow one another in the file, so a launch that crashed stays readable.
@@ -73,8 +73,8 @@ Basic startup, state-change and error information is in ExtendedPickupIcons.log 
 [size=6][b]한국어 안내[/b][/size]
 샘플, 보급품, 임무 아이템과 차량을 더 먼 거리에서 게임 아이콘으로 표시합니다.
 
-[b]2.6.1:[/b] 재보급 상자 아이콘과 흐림 표시를 개선하고 반복 렌더링·유닛 조회 부담을 줄였습니다. 중요한 마커의 표시 우선순위와 지원 로그 처리도 개선했습니다. 이미 저장한 2.6.0 설정은 유지됩니다.
-[b]2.6.0보다 오래된 버전에서 업데이트하면 F9에서 설정을 다시 맞춰 주세요. 이미 저장한 2.6.0 설정은 유지됩니다.[/b]
+[b]2.7.0:[/b] 헬다이버즈 2 업데이트 8.0 / 핫픽스 8.0.1(Steam 빌드 26926980·27243501)에 대응해 정확한 내 사망 위치 추적과 고정 임무용 헬밤 15초 카운트다운을 복구했습니다. 향후 소규모 핫픽스에서도 내부 구조가 같으면 사망 추적이 유지되도록 개선했고, MDL3 + Chef Hand-off 공존 환경에서 실행되지 않던 문제를 수정했습니다. 기존 2.6.x 설정은 유지됩니다.
+[b]2.6.0보다 오래된 버전에서 업데이트하면 F9에서 설정을 다시 맞춰 주세요. 2.6.0 이상에서 저장한 설정은 유지됩니다.[/b]
 
 [size=5][b]표시 대상과 기본 거리[/b][/size]
 [list]
@@ -126,7 +126,7 @@ Basic startup, state-change and error information is in ExtendedPickupIcons.log 
 [*][b]Chef Shared Loader에 가장 높은 우선순위[/b]를 부여합니다. Arsenal 기본 “Last mod highest priority”에서는 Chef를 맨 아래에 둡니다.
 [*]Purge와 Deploy 후 게임을 실행하고 F9에서 설정합니다.
 [/list]
-이 모드는 Chef Shared Loader용입니다. 다른 로더에서 사용하려면 해당 로더가 Chef 애드온 호환을 제공해야 하며 독립적인 실행 호환은 보장하지 않습니다. 오래된 인터페이스에서는 접히지 않은 설정 또는 이전의 분류 단위 설정만 보일 수 있습니다.
+이 모드는 라이브 Steam 빌드(Lua 5.1)의 Chef Shared Loader 전용입니다. Chef 의존성을 선언해 Boot Mod Loader 및 MDL3 + Chef Hand-off 환경에서도 정상 위임되도록 처리했습니다. 비-Chef 단독 로더 및 HellForge / Bingus 백포트는 지원하지 않습니다. 안티치트 정책은 게임 업데이트에 따라 바뀔 수 있으므로 Lua 모드 사용은 본인 책임으로 진행해 주세요. 오래된 인터페이스에서는 접히지 않은 설정 또는 이전의 분류 단위 설정만 보일 수 있습니다.
 
 [size=5][b]알아둘 점[/b][/size]
 [list]
@@ -135,7 +135,7 @@ Basic startup, state-change and error information is in ExtendedPickupIcons.log 
 [*][b]아이템과 차량:[/b] 운반·반납 여부와 차량의 파괴·사용 여부는 보호된 위치·부품 조회로 추정하므로 틀릴 수 있습니다. 헬다이버 가까이에서 움직이는 차량은 사용 중으로 취급하며 정차 후 다시 표시될 수 있습니다. 가까운 잔해나 사라지거나 분리된 무장 때문에 차량 마커가 숨겨질 수 있습니다.
 [*][b]디스폰 정리:[/b] 유닛 삭제나 보이던 모델의 소실을 확인해 처리합니다. 지하 높이만으로 무조건 숨기지는 않습니다. 모델이 계속 보이는 채로 가라앉는 대상은 정상 대상과 구별하기 어려울 수 있습니다.
 [*][b]밸브·크랭크[/b]는 사용 후에도 표시합니다. 일부 임무는 다시 물건을 꺼내므로 반납 지점의 마커도 유지합니다.
-[*][b]사망:[/b] 지원 빌드에서는 내 체력이 0이 되는 순간 사망을 확인합니다. 미리 연결해 둔 내 샘플통의 그 순간 위치를 고정하며, 사용할 수 없으면 최근 확인한 위치를 사용합니다. 이후 시체·샘플통 이동을 따라가지 않습니다. 정보가 없거나 불명확하다고 사망으로 판단하지 않습니다. 알 수 없는 빌드에서는 이전 카메라 기준 방식을 사용합니다. 마지막 사망 한 곳만 표시합니다.
+[*][b]사망:[/b] 검증된 빌드 및 내부 네트워크 구조가 유지되는 후속 핫픽스에서는 내 체력이 0이 되는 순간 사망을 확인합니다. 미리 연결해 둔 내 샘플통의 그 순간 위치를 고정하며, 사용할 수 없으면 최근 확인한 위치를 사용합니다. 이후 시체·샘플통 이동을 따라가지 않습니다. 정보가 없거나 불명확하다고 사망으로 판단하지 않습니다. 대규모 패치로 구조가 바뀌면 자동으로 이전 카메라 기준 방식으로 안전하게 전환됩니다. 마지막 사망 한 곳만 표시합니다.
 [*]지도 열기 전용 거리는 제공하지 않습니다. 장비·무기·메달·슈퍼 크레딧은 표시 대상에서 제외합니다.
 [/list]
 문제 해결용 기본 시작·상태 변경·오류 정보는 Chef 로그 폴더의 ExtendedPickupIcons.log에 남습니다. 실행 기록이 이어서 쌓이므로 튕긴 판의 기록도 남아 있습니다.

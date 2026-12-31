@@ -4,8 +4,10 @@
 return function(chef, log)
     local P = {mode = 'legacy', status = 'network reads unavailable'}
     local BUILDS = {
-        ['stingray:46659e176252a3ac4eb5436b25e7cef665a8c71afa243'] = true,
-        ['stingray:46805437a3d445f9df7662b60086ac8ae3c65b5c95da6'] = true,
+        ['stingray:46659e176252a3ac4eb5436b25e7cef665a8c71afa243'] = true,   -- 26088801 (7.2.1)
+        ['stingray:46805437a3d445f9df7662b60086ac8ae3c65b5c95da6'] = true,   -- 26251122 (7.2.2)
+        ['stingray:4744791554db30f4e24af73aa9b286d220c27960fd8f9'] = true,   -- 26926980 (8.0.0)
+        ['stingray:47662f7acf2b6c3044685eb83788ae52382ad92c699f9'] = true,   -- 27243501 (8.0.1)
     }
     local PLAYER, AVATAR = 'un6y1d', 'vvhx8ga'
     local AVATAR_FIELD = 'u4d1h9a'
@@ -40,10 +42,15 @@ return function(chef, log)
     end
 
     local build = call('build', 'Application.build_identifier')
-    if type(build) ~= 'string' or not BUILDS[(string.gsub(build, '%s+', ''))] then
-        status('legacy: no supported network schema for this build')
+    if type(build) ~= 'string' or build == '' then
+        status('legacy: no build identifier available')
         function P.update() return nil end
         return P
+    end
+    local clean_build = string.gsub(build, '%s+', '')
+    local known_build = BUILDS[clean_build] == true
+    if not known_build then
+        log('identity: unverified build (' .. clean_build .. ') - checking network schema dynamically')
     end
     -- From this point incomplete/ambiguous reads wait. They never adopt the camera's or the host's player.
     P.mode = 'network'
@@ -61,7 +68,7 @@ return function(chef, log)
 
     local function fields(kind, want)
         local info = call('schema.' .. kind, 'Network.object_info', kind)
-        if type(info) ~= 'table' or type(info.fields) ~= 'table' then return false end
+        if type(info) ~= 'table' or type(info.fields) ~= 'table' then return nil end
         local have = {}
         for _, f in pairs(info.fields) do
             if type(f) == 'table' then
@@ -270,7 +277,17 @@ return function(chef, log)
             if now < (retry_at or 0) then return nil end
             retry_at = now + RETRY_S
             -- Upper 32 bits of the game's Murmur64 string ids. Check declared fields before any field read.
-            schema = fields(PLAYER, {'0f27c68e'}) and fields(AVATAR, {'cb0453ea', '8bbeb160'})
+            local ok_p = fields(PLAYER, {'0f27c68e'})
+            local ok_a = nil
+            if ok_p == true then ok_a = fields(AVATAR, {'cb0453ea', '8bbeb160'}) end
+            if not known_build and (ok_p == false or ok_a == false) then
+                P.mode = 'legacy'
+                P.reset()
+                status('legacy: network schema mismatch for this build (' .. clean_build .. ')')
+                function P.update() return nil end
+                return nil
+            end
+            schema = ok_p == true and ok_a == true
             if not schema then status('network schema unavailable; waiting'); return nil end
             retry_at = nil
         end

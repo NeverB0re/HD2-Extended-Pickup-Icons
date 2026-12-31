@@ -2685,13 +2685,26 @@ class NetworkIdentityTests(Case):
         self.frames(60, start=21)
         self.assertEqual(self.marks(), [])
 
-    def test_an_unknown_build_retains_legacy_without_trying_network_fields(self):
-        self.fake.net.build = 'stingray:future-build'
+    def test_an_unknown_build_validates_schema_dynamically_and_falls_back_on_mismatch(self):
+        # Matching dynamic schema on a future hotfix build works automatically in network mode
+        self.fake.net.build = 'stingray:future-hotfix-build'
+        self.start_network()
+        self.assertIn('unverified build (stingray:future-hotfix-build)', self.log_text())
+        self.assertGreater(len(self.fake.net.reads), 0)
+
+        # Mismatched schema on a breaking future build falls back to legacy without reading network fields
+        self.setUp()
+        self.fake.net.build = 'stingray:future-breaking-build'
+        self.fake.net.schema['vvhx8ga'] = self.lua.table_from({'fields': self.lua.table_from([self.lua.table_from({'id': 'deadbeef'})])})
         self.load()
         self.settle()
-        self.assertIsNone(self.fake.net.counts['Network.object_info'])
         self.assertEqual(len(self.fake.net.reads), 0)
-        self.assertIn('legacy: no supported network schema', self.log_text())
+        self.assertIn('legacy: network schema mismatch', self.log_text())
+
+    def test_hotfix_8_0_1_build_is_recognized_directly(self):
+        self.fake.net.build = 'stingray:47662 f7acf2b6c3044685eb83788ae52382ad92c699f9'
+        self.start_network()
+        self.assertNotIn('unverified build', self.log_text())
 
     def test_the_older_supported_build_uses_the_same_validated_schema(self):
         self.fake.net.build = 'stingray:46659 e176252a3ac4eb5436b25e7cef665a8c71afa243'

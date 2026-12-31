@@ -108,6 +108,19 @@ class WarningTests(unittest.TestCase):
         self.warning = self.factory(self.fake.chef, self.fake.log)
         self.assertIsNone(self.observe(0))
         self.assertEqual(self.fake.machines, 0)
+        self.assertTrue(any('new game build' in str(line) for line in self.fake.logs.values()))
+
+    def test_update_8_0_build_is_verified_and_activates(self):
+        for b in ('stingray:4744791554db30f4e24af73aa9b286d220c27960fd8f9',
+                  'stingray:47662 f7acf2b6c3044685eb83788ae52382ad92c699f9'):
+            with self.subTest(build=b):
+                self.setUp()
+                self.fake.build = b
+                self.warning = self.factory(self.fake.chef, self.fake.log)
+                self.assertTrue(self.warning.enabled)
+                record = self.activate()
+                self.assertIsNotNone(record)
+                self.assertEqual(self.warning.visual(record, 0.21).label, '15:00')
 
     def test_color_moves_toward_red_and_icon_pulses_without_disappearing(self):
         record = self.activate()

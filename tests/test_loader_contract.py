@@ -41,3 +41,43 @@ class LoaderContractTests(Case):
         self.assertEqual(len(list(self.fake.options.values())), 0)
         self.assertEqual(self.dots(), 1)
         self.assertEqual(self.mod.dots[1].range, 120)
+
+    def test_mdl3_pre_execution_does_not_poison_chef_handoff(self):
+        for kind in ('none', 'string', 'empty_table'):
+            with self.subTest(arg=kind):
+                self.setUp()
+                arg = None if kind == 'none' else (build.RESOURCE if kind == 'string' else self.lua.table())
+                early = self.lua.execute(self.source, arg)
+                self.assertEqual(early.status, 'no Chef Shared Loader')
+                self.assertIsNone(self.lua.globals().ExtendedPickupIconsRange)
+                backend = self.lua.execute(BACKEND, self.lua.table_from({'epir.samples.common.distance': 95}))
+                for name in ('option', 'get', 'set', 'on_change', 'has'):
+                    self.fake.chef[name] = backend.chef[name]
+                self.set_units(AVATAR, [unit(0)], loaded=False)
+                self.set_units(SAMPLE, [unit(70)])
+                self.load()
+                self.assertEqual(self.mod.status, 'running')
+                self.assertIsNotNone(self.lua.globals().ExtendedPickupIconsRange)
+                self.assertGreater(len(list(backend.rows.values())), 100)
+                self.settle()
+                self.assertEqual(self.dots(), 1)
+                self.assertEqual(self.mod.dots[1].range, 95)
+
+    def test_partial_chef_table_does_not_poison_subsequent_chef_handoff(self):
+        partial = self.lua.eval('{ log = function() end, camera = function() end }')
+        early = self.lua.execute(self.source, partial)
+        self.assertIn('Chef Shared Loader without', early.status)
+        self.assertIsNone(self.lua.globals().ExtendedPickupIconsRange)
+        self.set_units(AVATAR, [unit(0)], loaded=False)
+        self.set_units(SAMPLE, [unit(40)])
+        self.load()
+        self.assertEqual(self.mod.status, 'running')
+        self.settle()
+        self.assertEqual(self.dots(), 1)
+
+    def test_duplicate_chef_load_returns_existing_running_instance(self):
+        self.load()
+        first = self.mod
+        second = self.lua.execute(self.source, self.fake.chef)
+        self.assertEqual(second.status, 'running')
+        self.assertTrue(self.lua.eval('function(a, b) return rawequal(a, b) end')(first, second))

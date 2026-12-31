@@ -12,17 +12,15 @@
 --     no target is looked up at all and the log says so;
 --   * nothing is looked up until a world has settled and a helldiver is in it.
 
-local MOD_KEY = 'ExtendedPickupIconsRange'
-if rawget(_G, MOD_KEY) then return rawget(_G, MOD_KEY) end
-
--- Chef Shared Loader (Nexus 17760) hands its helpers in: the game's own camera, guarded engine calls, units and
--- their nodes, whether this is a mission, and drawing on the screen (shapes, text in the game's font, textures
--- of the mod's patch). 2.4.0: the mod runs on them alone (CHEF_NEEDS).
 local CHEF = ...
 if type(CHEF) ~= 'table' then CHEF = nil end
-local VERSION = '2.6.2'
+local VERSION = '2.7.0'
+local MOD_KEY = 'ExtendedPickupIconsRange'
+if type(CHEF) ~= 'table' or (type(CHEF.call_kind) ~= 'function' and type(CHEF.camera) ~= 'function') then
+    return {version = VERSION, status = 'no Chef Shared Loader'}
+end
+if rawget(_G, MOD_KEY) then return rawget(_G, MOD_KEY) end
 local M = {version = VERSION, status = 'starting'}
-rawset(_G, MOD_KEY, M)
 
 -- ------------------------------------------------------------------ settings --
 local RANGE = {samples = 50, supplies = 25, mission = 50, objectives = 50, hellbombs = 100, vehicles = 100,
@@ -1480,6 +1478,7 @@ local function install()
         end)
     end
     M.status = 'running'
+    rawset(_G, MOD_KEY, M)
     log('running: ranges samples=' .. RANGE.samples .. ' supplies=' .. RANGE.supplies
         .. ' mission=' .. RANGE.mission .. ' objectives=' .. RANGE.objectives .. ' hellbombs=' .. RANGE.hellbombs
         .. ' vehicles=' .. RANGE.vehicles .. ' deaths=' .. RANGE.deaths)

@@ -3,21 +3,14 @@
 A HELLDIVERS 2 Chef Shared Loader addon that draws markers over samples, supplies, mission items,
 objective interactions, Hellbombs, vehicles and your last death, using the game's icons.
 
-Version **2.6.1** improves resupply-crate icon rendering, reduces repeated rendering/unit-query work,
-prioritizes important markers and uses Chef-managed support logging. Existing 2.6.0 settings are preserved.
-The owner confirmed resupply fading, vehicle-death placement and vehicle-destruction behavior in gameplay,
-and approved release on 2026-11-02. The runtime and textures match the tested 2.6.1-test.2 build apart from
-the version string. Previous public version: **2.6.0**.
-
-Latest release: **2.6.2**. The owner verified Chef/Boot compatibility on another computer on
-2026-11-03. Adds the explicit Chef dependency declaration; gameplay and saved settings are unchanged.
-See [the compatibility/import audit](docs/loader-and-import-reports-2026-11-03.md).
+Latest release: **2.7.0** (2026-12-31). Updated for HELLDIVERS 2 Update 8.0 / Hotfix 8.0.1 (Steam builds
+`26926980` and `27243501`), restoring network local-player death tracking and the fixed mission Hellbomb
+countdown, adding dynamic network-schema validation for minor game hotfixes, and fixing MDL3 + Chef Hand-off
+initialization conflicts. Existing 2.6.x settings are preserved.
 
 - [Nexus page text, English + Korean BBCode](PUBLISH_NEXUS.txt)
-- [2.6.1 changelog, upload description and announcement, English + Korean](docs/nexus-release-2.6.1.txt)
-- [2.6.1 release audit](docs/release-audit-2.6.1.md)
-- [Optimization review and regression evidence](docs/review-2.6.1-test.2.md)
-- [Development history](docs/staged-improvements.md)
+- [2.7.0 Nexus release notes and changelog, English + Korean](docs/nexus-release-2.7.0.txt)
+- [Technical history and audits](docs/HISTORY_AND_AUDITS.md)
 
 ## Player requirements
 

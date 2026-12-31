@@ -1,0 +1,37 @@
+NEXUS RELEASE FILE
+Version: 2.7.0
+File name: Extended Pickup Icons Range v2.7.0
+Category: Main Files
+Previous public version: 2.6.2
+
+ENGLISH — FILE DESCRIPTION
+Updated for HELLDIVERS 2 Update 8.0 / Hotfix 8.0.1 (Steam builds 26926980 and 27243501). Restores local-player network death tracking and the fixed mission Hellbomb countdown, adds dynamic network-schema validation so minor hotfixes keep death tracking active, and fixes MDL3 + Chef Hand-off compatibility. Existing 2.6.x settings are preserved. Requires Chef Shared Loader 1.4.0 or newer (live Steam build only; no HellForge / Bingus port).
+
+한국어 — 파일 설명
+헬다이버즈 2 업데이트 8.0 / 핫픽스 8.0.1(Steam 빌드 26926980·27243501) 대응 업데이트입니다. 정확한 내 사망 위치 추적과 고정 임무용 헬밤 카운트다운을 복구하고, 소규모 핫픽스에서도 사망 추적이 유지되도록 개선했으며, MDL3 + Chef Hand-off 공존 환경에서 실행되지 않던 문제를 수정했습니다. 기존 2.6.x 설정은 유지됩니다. Chef Shared Loader 1.4.0 이상이 필요합니다(라이브 Steam 빌드 전용, HellForge / Bingus 미지원).
+
+ENGLISH — CHANGELOG (one change per line)
+Updated for HELLDIVERS 2 Update 8.0.0 (build 26926980) and Hotfix 8.0.1 (build 27243501), restoring network local-player death tracking and the fixed mission Hellbomb 15-second countdown.
+Added dynamic network-schema validation for local death tracking so future minor hotfixes continue working automatically when the game's player/avatar fields remain unchanged (and safely fall back to camera mode if a major patch changes them).
+Fixed an initialization conflict under MDL3 + Chef Hand-off where premature non-Chef execution cached an inactive global table and prevented Chef Shared Loader from starting this addon.
+Existing 2.6.x settings, icons and marker behavior are preserved.
+Clarified support scope: Chef Shared Loader on the live Steam build only (no HellForge / Bingus backport planned).
+
+한국어 — 변경 내역
+헬다이버즈 2 업데이트 8.0.0(빌드 26926980) 및 핫픽스 8.0.1(빌드 27243501)에 대응해 네트워크 기반 내 사망 위치 추적과 고정 임무용 헬밤 15초 카운트다운을 복구했습니다.
+향후 소규모 핫픽스에서도 게임의 플레이어/아바타 구조가 같으면 사망 위치 추적이 자동으로 유지되도록 동적 스키마 검증을 추가했습니다(대규모 패치로 구조가 바뀌면 기존 카메라 방식으로 안전하게 전환됩니다).
+MDL3 + Chef Hand-off 공존 환경에서 비-Chef 로더가 먼저 실행될 때 전역 테이블이 오염되어 Chef가 모드를 시작하지 못하던 문제를 수정했습니다.
+기존 2.6.x 설정, 아이콘, 마커 동작은 그대로 유지됩니다.
+지원 범위를 명확히 안내했습니다: 라이브 Steam 빌드(Chef Shared Loader) 전용이며 HellForge / Bingus 백포트 계획은 없습니다.
+
+ENGLISH — UPDATE NOTICE / PINNED COMMENT DRAFT
+2.7.0 is now available! This update restores full Update 8.0 / Hotfix 8.0.1 (build 27243501) support — including network local-player death tracking and the fixed mission Hellbomb countdown — adds automatic hotfix schema validation for death tracking, and fixes the issue where this mod failed to start when using MDL3 + Chef Hand-off. Existing 2.6.x settings are preserved. Please note this mod is for Chef Shared Loader on the live Steam build only; there are no plans for a HellForge or Bingus v20 backport.
+
+한국어 — 업데이트 공지 / 고정 댓글 초안
+2.7.0 정식 버전을 업로드했습니다. 헬다이버즈 2 업데이트 8.0 / 핫픽스 8.0.1(빌드 27243501)에 맞춰 내 사망 위치 추적과 고정 임무용 헬밤 카운트다운을 복구했고, MDL3 + Chef Hand-off 환경에서 실행되지 않던 문제를 수정했습니다. 기존 2.6.x 설정은 유지됩니다. 이 모드는 라이브 Steam 빌드(Chef Shared Loader) 전용이며 HellForge / Bingus 백포트 계획은 없습니다.
+
+SUGGESTED COMMENT REPLIES (English, ready to copy)
+- For MDL3 + Chef Hand-off reports (RagvardGrimclaw / Hxrdty / Bogdanov89):
+  Thanks for the report! Fixed in 2.7.0 — when MDL3 touched the addon before Chef Hand-off ran, an early global cache blocked Chef from starting it. Please replace the old ZIP with 2.7.0 and let me know if it still gives trouble.
+- For HellForge / Bingus v20 requests (Mellisand / ihq):
+  This mod is built for Chef Shared Loader on the live Steam build (Lua 5.1). Because HellForge runs an older separate offline build with Bingus/HD2Runtime/C SDK and its own launcher, I do not plan to port or support HellForge.
